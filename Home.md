@@ -1,117 +1,73 @@
-# 📘 Road to Java OCA — Wiki
+# 📘 Road to Java OCA - Wiki
 
 <div align="center">
-<img width="300" src="https://github.com/henriqueotogami/road-to-java-oca/blob/main/app/src/main/resources/images/rounded-header-otogami.png?raw=true">
+<img width="300" src="https://github.com/henriqueotogami/road-to-java-oca/blob/main/src/main/resources/images/rounded-header-otogami.png?raw=true">
 <br>
 </div>
 
-Bem-vindo à Wiki oficial do repositório road-to-java-oca.
+Bem-vindo a Wiki oficial do repositório `road-to-java-oca`.
 
-Este projeto documenta, de forma estruturada e rastreável, a jornada de preparação para a certificação Oracle Certified Associate Java SE 8, oferecida pela Oracle.
+Este projeto documenta, de forma estruturada e rastreavel, a jornada de preparação para a certificação Oracle Certified Associate Java SE 8 Programmer I. A wiki organiza os resumos conceituais dos capítulos estudados e aponta onde encontrar os exemplos e testes no repositório principal.
 
-Mais do que um repositório de exemplos, trata-se de um ambiente controlado de aprendizado que combina:
-- Estudo técnico da linguagem Java
-- Organização incremental por capítulos
-- Controle de versão orientado por issues
-- Integração contínua com validação automática
+## 📚 Capítulos
 
-## 🎯 Propósito do Projeto
+- [Capítulo 01 - Fundamentos, pacotes e compilação](Capitulo-01-Fundamentos-pacotes-e-compilacao.md)
+- [Capítulo 02 - Instruções, variáveis e controle de fluxo](Capitulo-02-Instrucoes-variaveis-e-controle-de-fluxo.md)
+- [Capítulo 03 - Operadores](Capitulo-03-Operadores.md)
+- [Capítulo 04 - Tipos primitivos, objetos, wrappers e enums](Capitulo-04-Tipos-primitivos-objetos-wrappers-e-enums.md)
+- [Capítulo 05 - Métodos, construtores, escopo e membros estáticos](Capitulo-05-Metodos-construtores-escopo-e-membros-estaticos.md)
+- [Capítulo 06 - Arrays](Capitulo-06-Arrays.md)
+- [Capítulo 07 - Herança, interfaces e encapsulamento](Capitulo-07-Heranca-interfaces-e-encapsulamento.md)
 
-O objetivo do Road to Java OCA é transformar o processo de estudo para certificação em um fluxo de engenharia organizado, onde:
-- Cada tópico do exame vira uma Issue formal
-- Cada Issue gera uma branch dedicada
-- Cada branch resulta em um Pull Request
-- Cada PR validado fecha a Issue correspondente
-- O histórico de commits se torna parte do material de aprendizado
-- O estudo é tratado como projeto.
+## 🧭 Como estudar pelo repositório
 
-## 🧱 Estrutura do Repositório
-O projeto é construído com Gradle e organizado em módulos claros:
+1. Leia o resumo do capítulo nesta wiki.
+2. Abra os exemplos em `src/main/java/oca/chapterXX`.
+3. Leia os testes em `src/test/java/oca/chapterXX`, porque eles mostram o comportamento esperado.
+4. Rode a task Gradle do capítulo quando existir.
 
-    app/
-    └── src/main/java/oca/
-                      └── chapterXX/
-                      ├── fundamentals/
-                      ├── exercises/
-                      └── plus/
-    docs/
-    resources/
-    .github/workflows/
+```bash
+./gradlew chapter01
+./gradlew chapter02
+./gradlew chapter03
+./gradlew chapter04
+./gradlew chapter05
+./gradlew chapter06
+```
 
-## 📂 Código (app/)
-Contém exemplos práticos organizados por capítulos e tópicos do exame:
-- Estrutura de pacotes
-- Imports (single, wildcard, static)
-- Compilação e organização
-- Interfaces e implementação
-- Propriedades do sistema
-- Exercícios voltados ao estilo da prova
+O Capítulo 07 possui exemplos e testes em `src/`, mas a task `chapter07` ainda nao esta registrada no `build.gradle` da raiz nesta versao lida.
 
-## 📚 Documentação (docs/)
-Notas técnicas e registros formais do estudo, complementando o código.
+## 🧱 Estrutura do projeto
 
-## ⚙️ CI (.github/workflows/)
-Pipeline automatizado executado via GitHub Actions, garantindo:
-- Build automático
-- Execução de testes (JUnit 4)
-- Compatibilidade com Java 8
-- Validação a cada push ou pull_request para main
+O projeto usa Java com alvo de compilação Java 8, Gradle, JUnit 5, JaCoCo e SonarCloud.
 
-## 🔄 Fluxo de Trabalho
-O projeto segue um fluxo disciplinado:
-- Criar uma Issue definindo o escopo do tópico
-- Criar uma branch baseada em main
-- Implementar exemplos e documentação
-- Abrir um Pull Request
-- Após validação do CI, realizar o merge
-- Fechar a Issue e registrar progresso
+- `src/main/java/oca/chapterXX`: exemplos práticos por capítulo.
+- `src/test/java/oca/chapterXX`: testes automatizados dos exemplos.
+- `docs/chapter01`: anotacoes e artigo do primeiro capítulo.
+- `docs/chapter02`: anotacoes sobre instrucoes Java.
+- `src/main/java/oca/chapter*/chapter*Exam*.txt`: simulados e anotacoes de acertos/erros por capítulo.
 
-## ⚠️ Commits diretos na main não são permitidos.
-Esse fluxo garante:
-- Rastreabilidade
-- Organização incremental
-- Histórico de aprendizado documentado
+## 🔄 Fluxo de trabalho
 
-## 📊 Planejamento Visual
-O progresso é acompanhado por um quadro Kanban no GitHub Projects, onde as issues transitam entre estágios como:
-- Backlog
-- Em andamento
-- Em revisão
-- Concluído
+O estudo segue um fluxo disciplinado:
 
-Isso permite visualizar claramente o avanço no roadmap da certificação.
+- Criar uma Issue definindo o escopo do tópico.
+- Criar uma branch baseada em `main`.
+- Implementar exemplos e documentação.
+- Abrir um Pull Request.
+- Após validação do CI, realizar o merge.
+- Fechar a Issue e registrar progresso.
 
-## 🧪 Integração Contínua
-O pipeline de CI:
+Esse fluxo transforma o estudo para certificação em um processo de engenharia com rastreabilidade, validação automática e histórico técnico auditável.
 
-- Configura ambiente com Java 8
-- Executa build com Gradle
-- Roda testes automatizados
-- Bloqueia integrações com falhas
-
-Mesmo sendo um projeto de estudo, ele mantém práticas próximas às de um ambiente profissional.
-
-## 🧠 Filosofia
-Este repositório não é apenas sobre aprender sintaxe Java.
-Ele é sobre:
-- Aprender a estudar de forma estruturada
-- Aplicar engenharia de software ao próprio processo de aprendizado
-- Criar um histórico técnico auditável
-- Construir disciplina técnica
-
-## 📌 O Que Você Encontrará Nesta Wiki
-Esta Wiki expandirá:
-- 📖 Guias por capítulo
-- 🧠 Resumos conceituais
-- 📋 Histórico de Issues concluídas
-- 🛠️ Convenções de código
-- 🚀 Estratégias para a prova OCA
+## 💛 Apoie e acompanhe
 
 <div align="center">
 <br>
-<a href="https://ko-fi.com/henriqueotogami/tip" target="_blank"><img width="500" src="https://github.com/henriqueotogami/road-to-java-oca/blob/main/app/src/main/resources/images/kofi-henrique-otogami.jpg?raw=true" alt="Apoie no Ko-fi"></a>
+<h3>☕ Apoie o projeto</h3>
+<a href="https://ko-fi.com/henriqueotogami/tip" target="_blank"><img width="500" src="https://github.com/henriqueotogami/road-to-java-oca/blob/main/src/main/resources/images/kofi-henrique-otogami.jpg?raw=true" alt="Apoie no Ko-fi"></a>
 <br><br>
-<a href="https://ko-fi.com/henriqueotogami" target="_blank"><img width="300" src="https://cdn.ko-fi.com/cdn/kofi3.png?v=3" alt="Apoie o Projeto"></a>
+<a href="https://ko-fi.com/henriqueotogami" target="_blank"><img width="200" src="https://cdn.ko-fi.com/cdn/kofi3.png?v=3" alt="Apoie o Projeto"></a>
 <br><br>
 <a href="https://dev.to/henriqueotogami" target="_blank"><img src="https://img.shields.io/badge/Dev.to-0A0A0A?style=for-the-badge&logo=dev.to&logoColor=white" alt="Dev.to"></a>
 <a href="https://medium.com/@henriqueotogami" target="_blank"><img src="https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white" alt="Medium"></a>
